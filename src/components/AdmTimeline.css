@@ -1,0 +1,311 @@
+.adm-timeline {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.timeline-intro {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 3rem;
+}
+
+.timeline-visualization {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.timeline-visualization svg {
+  width: 100%;
+  height: auto;
+}
+
+.timeline-visualization .dot {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.timeline-visualization .dot:hover {
+  stroke: #333;
+  stroke-width: 2px;
+}
+
+.timeline-visualization text {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.timeline-visualization .domain {
+  stroke: #ccc;
+  stroke-dasharray: 2,2;
+}
+
+.timeline-visualization .legend-item rect {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.timeline-visualization .legend-item rect:hover {
+  opacity: 0.8;
+}
+
+.phases-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.phase-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border-left: 4px solid #667eea;
+}
+
+.phase-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+}
+
+.phase-header {
+  padding: 1.5rem;
+  background: #667eea;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.3s ease;
+}
+
+.phase-header:hover {
+  background: #5a6fd8;
+}
+
+.phase-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  flex: 1;
+}
+
+.expand-icon {
+  font-size: 1.5rem;
+  font-weight: bold;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+}
+
+.phase-content {
+  padding: 1.5rem;
+}
+
+.phase-content p {
+  margin: 0 0 1rem 0;
+  color: #666;
+  line-height: 1.6;
+}
+
+.phase-details {
+  animation: slideDown 0.3s ease-out;
+}
+
+.phase-section {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+.phase-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.phase-section h4 {
+  margin: 0 0 1rem 0;
+  color: #2c3e50;
+  font-size: 1.1rem;
+}
+
+.phase-section ul {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.phase-section li {
+  margin-bottom: 0.5rem;
+  color: #555;
+}
+
+.adm-overview {
+  background: #f8f9fa;
+  padding: 3rem;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.adm-overview h2 {
+  margin-top: 0;
+  color: #2c3e50;
+}
+
+.cycle-diagram {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 2rem 0;
+}
+
+.cycle-ring {
+  position: relative;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.cycle-center {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #667eea;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  z-index: 2;
+}
+
+.cycle-phase {
+  position: absolute;
+  background: white;
+  color: #667eea;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: bold;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  z-index: 1;
+  transform-origin: center;
+  text-align: center;
+  min-width: 120px;
+}
+
+.cycle-phase.preliminary {
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.cycle-phase.vision {
+  top: 20%;
+  right: 10px;
+  transform: translateX(50%) rotate(45deg);
+}
+
+.cycle-phase.business {
+  top: 50%;
+  right: 10px;
+  transform: translateX(50%) translateY(-50%) rotate(90deg);
+}
+
+.cycle-phase.data {
+  bottom: 20%;
+  right: 10px;
+  transform: translateX(50%) rotate(135deg);
+}
+
+.cycle-phase.applications {
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg);
+}
+
+.cycle-phase.technology {
+  bottom: 20%;
+  left: 10px;
+  transform: translateX(-50%) rotate(225deg);
+}
+
+.cycle-phase.opportunities {
+  top: 50%;
+  left: 10px;
+  transform: translateX(-50%) translateY(-50%) rotate(270deg);
+}
+
+.cycle-phase.migration {
+  top: 20%;
+  left: 10px;
+  transform: translateX(-50%) rotate(315deg);
+}
+
+.cycle-phase.implementation {
+  top: 10%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.cycle-phase.change {
+  bottom: 10%;
+  left: 50%;
+  transform: translate(-50%, 50%) rotate(0deg);
+}
+
+.cycle-description {
+  color: #666;
+  font-style: italic;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .cycle-ring {
+    width: 300px;
+    height: 300px;
+  }
+  
+  .cycle-center {
+    width: 120px;
+    height: 120px;
+    font-size: 0.9rem;
+  }
+  
+  .cycle-phase {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.5rem;
+    min-width: 80px;
+  }
+  
+  .cycle-phase.preliminary,
+  .cycle-phase.applications {
+    display: none;
+  }
+}
